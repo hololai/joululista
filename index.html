@@ -18,13 +18,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans
 h1,h2{font-family:system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
 header{background:var(--red);color:#fff;position:relative;overflow:hidden}
 .in{max-width:720px;margin:auto;padding-inline:16px}
-header .in{padding-block:26px 22px;position:relative}
-h1{font-size:38px;max-width:6.5em}
-header p{margin:10px 0 18px;max-width:15em}
-svg{position:absolute;right:4px;top:-2px;width:150px;height:190px}
-.names{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+header .in{padding-block:10px 12px;position:relative}
+h1{font-size:24px;padding-bottom:10px}
+svg{position:absolute;right:20px;top:0;width:30px;height:38px}
+.names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 button{font:600 16px/1 system-ui,sans-serif;min-height:44px;border-radius:22px;padding:0 16px;cursor:pointer}
-.names button{background:var(--red);color:#fff;border:1.5px solid #ffffff99}
+.names button{min-height:40px;padding:0;font-size:15px;background:var(--red);color:#fff;border:1.5px solid #ffffff99}
 .names button[aria-pressed=true]{background:#fff;color:#a3162a;border-color:#fff}
 :focus-visible{outline:3px solid var(--straw);outline-offset:2px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -32,10 +31,10 @@ nav .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;paddi
 nav button{background:none;border:0;color:var(--ink);padding:4px 0;min-height:48px;border-radius:10px;display:grid;gap:5px;place-content:center;justify-items:center}
 nav button small{font-weight:400;font-size:13px;color:var(--soft)}
 nav button.now{background:var(--tint);color:var(--mark)}
-.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:12px}
 .bar p{margin:0;font-weight:600}
 .bar button{background:none;border:1.5px solid var(--line);color:var(--ink)}
-section{padding-top:30px}
+section{padding-top:26px}section:first-child{padding-top:14px}
 h2{font-size:27px}
 h2 span{display:block;font:400 16px/1.4 system-ui,sans-serif;color:var(--soft);margin-top:4px}
 .note{background:var(--tint);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:16px}
@@ -55,14 +54,8 @@ footer{color:var(--soft);font-size:15px;padding-block:30px 48px}
 </head>
 <body>
 <header><div class="in">
-<svg viewBox="0 0 150 190" aria-hidden="true" fill="none" stroke="#f3cf7a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M86 0V20" stroke-width="1.2"/>
-<path d="M86 20L46 68L86 116L126 68ZM46 68L76 80L126 68M86 20L76 80L86 116"/><path d="M46 68L96 58L126 68M86 20L96 58L86 116" stroke="#c98f45" stroke-width="1.8"/>
-<path d="M46 68V84M126 68V84M86 116V130" stroke-width="1.2"/>
-<path d="M46 84L32 102L46 120L60 102ZM32 102L43 106L60 102M46 84L43 106L46 120M126 84L112 102L126 120L140 102ZM112 102L123 106L140 102M126 84L123 106L126 120M86 130L68 152L86 174L104 152ZM68 152L82 157L104 152M86 130L82 157L86 174"/>
-</svg>
+<svg viewBox="40 0 92 118" aria-hidden="true" fill="none" stroke="#f3cf7a" stroke-width="4" stroke-linejoin="round"><path d="M86 0V20L46 68L86 116L126 68L86 20L76 80L86 116M46 68L76 80L126 68"/></svg>
 <h1>Joulun työlista</h1>
-<p>Valitse nimesi, niin näet omat hommasi.</p>
 <div class="names" id="names" role="group" aria-label="Kenen hommat näytetään"></div>
 </div></header>
 <nav aria-label="Päivät"><div class="in" id="days"></div></nav>

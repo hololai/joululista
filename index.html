@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joulun työlista</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#a3162a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d0b10);--ink:light-dark(#2a0d13,#fbeeee);--soft:light-dark(#74525a,#d3aeb4);--line:light-dark(#eed9dc,#472029);--red:light-dark(#a3162a,#7d1020);--mark:light-dark(#a3162a,#ff9aa5);--tint:light-dark(#fdf1f2,#2b1219);--straw:#f3cf7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.in{max-width:720px;margin:auto;padding-inline:16px}
+header .in{padding-block:26px 22px;position:relative}
+h1{font-size:38px;max-width:6.5em}
+header p{margin:10px 0 18px;max-width:15em}
+svg{position:absolute;right:4px;top:-2px;width:150px;height:190px}
+.names{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+button{font:600 16px/1 system-ui,sans-serif;min-height:44px;border-radius:22px;padding:0 16px;cursor:pointer}
+.names button{background:var(--red);color:#fff;border:1.5px solid #ffffff99}
+.names button[aria-pressed=true]{background:#fff;color:#a3162a;border-color:#fff}
+:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-block:8px}
+nav button{background:none;border:0;color:var(--ink);padding:4px 0;min-height:48px;border-radius:10px;display:grid;gap:5px;place-content:center;justify-items:center}
+nav button small{font-weight:400;font-size:13px;color:var(--soft)}
+nav button.now{background:var(--tint);color:var(--mark)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:18px}
+.bar p{margin:0;font-weight:600}
+.bar button{background:none;border:1.5px solid var(--line);color:var(--ink)}
+section{padding-top:30px}
+h2{font-size:27px}
+h2 span{display:block;font:400 16px/1.4 system-ui,sans-serif;color:var(--soft);margin-top:4px}
+.note{background:var(--tint);border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:16px}
+ol{list-style:none;margin:10px 0 0;padding:0}
+li.t{border-bottom:1px solid var(--line)}
+label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;cursor:pointer}
+input{appearance:none;width:26px;height:26px;margin:1px 0 0;border:2px solid var(--mark);border-radius:7px;cursor:pointer;display:grid;place-content:center}
+input:checked{background:var(--mark)}
+input:checked::after{content:"";width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.meta{display:block;font-size:15px;color:var(--soft)}
+.meta b{color:var(--mark);font-weight:600}
+.done .what{color:var(--soft);text-decoration:line-through}
+ul{margin:6px 0 0;padding-left:20px}
+.empty{color:var(--soft);margin:14px 0 0}
+footer{color:var(--soft);font-size:15px;padding-block:30px 48px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<svg viewBox="0 0 150 190" aria-hidden="true" fill="none" stroke="#f3cf7a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M86 0V20" stroke-width="1.2"/>
+<path d="M86 20L46 68L86 116L126 68ZM46 68L76 80L126 68M86 20L76 80L86 116"/><path d="M46 68L96 58L126 68M86 20L96 58L86 116" stroke="#c98f45" stroke-width="1.8"/>
+<path d="M46 68V84M126 68V84M86 116V130" stroke-width="1.2"/>
+<path d="M46 84L32 102L46 120L60 102ZM32 102L43 106L60 102M46 84L43 106L46 120M126 84L112 102L126 120L140 102ZM112 102L123 106L140 102M126 84L123 106L126 120M86 130L68 152L86 174L104 152ZM68 152L82 157L104 152M86 130L82 157L86 174"/>
+</svg>
+<h1>Joulun työlista</h1>
+<p>Valitse nimesi, niin näet omat hommasi.</p>
+<div class="names" id="names" role="group" aria-label="Kenen hommat näytetään"></div>
+</div></header>
+<nav aria-label="Päivät"><div class="in" id="days"></div></nav>
+<main class="in">
+<div class="bar"><p id="count" aria-live="polite"></p><button id="hide" type="button" aria-pressed="false">Piilota tehdyt</button></div>
+<div id="list"></div>
+<footer>Ruksit tallentuvat vain tähän kännykkään. Muut eivät näe niitä.</footer>
+</main>
+<script>
+{
+const P={isa:"Isä",aiti:"Äiti",aate:"Aate",verna:"Verna",alina:"Alina",maria:"Maria",akseli:"Akseli",aili:"Aili"};
+const ALL=Object.keys(P).join(" "),HOME="aiti verna alina maria akseli aili";
+// [tunnus, milloin, ketkä, mitä, alakohdat]. Älä vaihda tunnuksia: ruksit on tallennettu niillä.
+const D=[
+{id:"su",n:"Sunnuntai 20.12.",s:"Valmistelut",d:20,t:[
+["su1","Illalla","aiti","Tee piparitaikina jääkaappiin, jos kotona on gluteenittomia jauhoja ja maidotonta margariinia. Jos ei ole, ainekset ostetaan tiistaina."],
+["su2","Illalla","alina maria","Kirjoittakaa lista herkuista, jotka haluatte ostaa."]]},
+{id:"ma",n:"Maanantai 21.12.",s:"Kodin siivous",d:21,note:"Siivoustaso: matot imuroidaan ja rullataan, lattia luututaan ja pölyt pyyhitään tasoilta.",t:[
+["ma1","Aamulla klo 9","aate","Pese sauna."],
+["ma2","Aamulla klo 9","maria","Pese molemmat vessat."],
+["ma3","Päivällä","aate","Siivoa oma huoneesi."],
+["ma4","Päivällä","maria","Pyyhi pölyt olohuoneesta ja muualtakin: lamput, verhotangot ja päälliset."],
+["ma5","Päivällä","aate maria","Siivotkaa yläkerran yleisiä tiloja, jos aikaa jää."],
+["ma6","Iltapäivällä","aate","Pese vesikanisterit, yhteensä 20 litraa."],
+["ma7","Iltapäivällä","aili","Siivoa oma huoneesi."],
+["ma8","Koulun jälkeen","alina","Siivoa verstashuone. Ilta on vapaa matikan kokeeseen lukemista varten."],
+["ma9","Illalla","aiti","Siivoa pyykkihuone."],
+["ma10","Illalla","isa","Siivoa alakerran yleiset tilat ja sen jälkeen yläkerrasta se, mikä jäi kesken."]]},
+{id:"ti",n:"Tiistai 22.12.",s:"Kauppa, leipominen ja mökin lämmitys",d:22,note:"Siivoustaso: matot imuroidaan ja rullataan, lattia luututaan ja pölyt pyyhitään tasoilta.",t:[
+["ti1","Aamulla klo 9","aate verna","Siivotkaa keittiö ja roskiskaappi."],
+["ti2","Aamupäivällä","maria","Tee kaikille lounas siitä, mitä kotona on."],
+["ti3","Lounaan jälkeen","isa aate","Lähtekää mökille yhdellä autolla. Hommat mökillä:",["Ottakaa mukaan kuusenjalka (Tesla)","Ilmalämpöpumppu päälle ja uuni lämpiämään","Paljun puhdistus ja täyttö järvestä","Kuusi pihalta sisälle, valot ja koristeet paikoilleen","Mökin siivous","Polttopuiden ja kynttilöiden tarkistus","Tuokaa GN-vuoat kotiin"]],
+["ti4","Mökillä muistettavaa","isa aate","Huomioikaa nämä:",["Jos järvi on jäässä, tehkää pumpulle reikä rannasta tai laiturilta. Jää voi olla heikkoa.","Pumppu ja letku tyhjiksi, kansi paljun päälle","Uunin pelti kiinni vasta, kun hiillos on sammunut","Ilmalämpöpumppu jää päälle"]],
+["ti5","Iltapäivällä","verna maria akseli","Leipokaa piparit."],
+["ti6","Iltapäivällä","aili","Siivoa oma huoneesi loppuun."],
+["ti7","Koulun jälkeen","akseli","Siivoa yläkerran yleiset tilat."],
+["ti8","Koulun jälkeen","aiti alina maria","Täydentäkää ostoslista ja käykää kaupassa."],
+["ti9","Kauppareissun aikana","verna","Ole kotona Akselin ja Ailin kanssa tai lähde kauppaan, jos huvittaa."],
+["ti10","Illalla","alina","Siivoa oma huoneesi ja tule sitten mukaan leipomaan."],
+["ti11","Illalla","aiti maria verna","Leipokaa vähän joulutorttuja ja pullat. Laittakaa jäähtyneet pullat pakastimeen."],
+["ti12","Illalla","isa aate","Siivotkaa kodista se, mikä on vielä kesken. Aloittakaa yläkerrasta."],
+["ti13","Ennen nukkumaanmenoa","aiti","Siirrä sienet pakastimesta jääkaappiin. Jos se unohtuu, kastike tehdään kuivatuista sienistä."]]},
+{id:"ke",n:"Keskiviikko 23.12.",s:"Jouluruoat ja mökin valmistelu",d:23,note:"Tehkää ruoat suoraan tarjoiluastioihin, jos mahdollista. Jokainen tiskaa omat jälkensä heti. Juomat ja kannelliset ruoat voi säilyttää ulkona, kun lämpötila on 0–6 astetta.",t:[
+["ke1","Aamulla klo 9","isa aate","Kuorikaa perunasalaatin perunat ja punajuuret."],
+["ke2","Aamulla klo 9","isa","Tee lounas valmiiksi kaikille. Ota siitä annokset mukaan mökille."],
+["ke3","Koko päivän","verna","Ole Kassun tukena keittiössä."],
+["ke4","Aamupäivällä","isa aate","Lähtekää mökille. Hommat mökillä:",["Ottakaa mukaan yksi kanisterillinen vettä ja isän kassi","Uuni lämpiämään","Paljuun yksi pesällinen puita","Rantasaunan pesu","Aaton puut valmiiksi paljulle, rantasaunalle ja uunille","Polut kulkukuntoon","Hellan, jääkaapin, airfryerin ja astioiden tarkistus"]],
+["ke5","Aamupäivällä","verna","Keitä perunasalaatin perunat ja anna niiden jäähtyä."],
+["ke6","Aamupäivällä","maria","Pese ja pilko vihersalaatin ainekset. Salaatti sekoitetaan vasta mökillä."],
+["ke7","Aamupäivällä","aiti","Paista pakastetut lanttulaatikot ja porkkanalaatikot uunissa. Keitä samalla luumukiisseli."],
+["ke8","Puolelta päivin",HOME,"Syödään isän tekemä lounas.",0,"Kaikki kotona olevat"],
+["ke9","Iltapäivällä","aiti","Tee perunasalaatti valmiiksi jääkaappiin."],
+["ke10","Iltapäivällä","aiti","Tee sienikastike kaurakermaan ja suurusta se perunajauholla."],
+["ke11","Iltapäivällä","alina","Lohko punajuuret ja pyörittele ne mausteöljyssä. Ne paistetaan mökillä airfryerissa."],
+["ke12","Iltapäivällä","alina","Koristele koti."],
+["ke13","Illalla","alina maria","Tehkää pieni hedelmäsalaatti ja avokadodippi ja pakatkaa herkut mökkiä varten."],
+["ke14","Illalla","isa","Kerää eteiseen lahjat, pyyhkeet, lämpimät vaatteet, tarjoiluottimet, leikkuulauta ja kinkkuveitsi."],
+["ke15","Illalla","aate","Täytä vesikanisterit: 10 litraa juomavettä ja 10 litraa pesuvettä. Jätä ne sisälle yöksi. Laita Tesla lataukseen."],
+["ke16","Noin klo 22","isa","Laita kinkku uuniin 125 asteeseen ja paistomittari kinkkuun. Se on kypsä, kun sisälämpötila on 77–80 astetta, arviolta klo 5.30."]]},
+{id:"to",n:"Torstai 24.12.",s:"Aatto mökillä",d:24,t:[
+["to1","Aikaisin aamulla","isa","Ota kinkku uunista ja kuorruta se sinapilla ja gluteenittomilla korppujauhoilla."],
+["to2","Ennen klo 8","isa","Keitä joulupuuro vedessä ja lisää kaurakerma lopuksi."],
+["to3","Ennen klo 8","aiti","Ota pullat pakastimesta."],
+["to4","Klo 8",ALL,"Syödään kotona joulupuuro ja luumukiisseli."],
+["to5","Puuron jälkeen","aate maria verna","Lastatkaa Tesla täyteen:",["Vesikanisterit ja eteiseen kerätyt tavarat","Leivät, leivonnaiset ja karjalanpiirakat pakasteena","Puolukat, sinappi, herkut ja limsat","Airfryer, jos mökillä ei ole omaa","Koira, jos se mahtuu"]],
+["to6","Viimeistään klo 9","aate maria verna","Lähtekää Teslalla mökille."],
+["to7","Teslan lähdettyä","aiti","Pakkaa laatikkoon lanttu- ja porkkanalaatikot, graavilohi, perunasalaatti, vihersalaatin ainekset, sienikastike, punajuuret ja hedelmäsalaatti. Kylmälaukkuja ei tarvita."],
+["to8","Teslan lähdettyä","isa alina","Käärikää kuuma kinkku folioon ja pyyhkeisiin ja lastatkaa Volvo. Tarkistakaa, että uuni ja hella ovat pois päältä ja kynttilät sammuneet."],
+["to9","Heti mökillä","aate","Sytytä tulet paljuun ja mökin uuniin. Palju lämpenee vähintään neljä tuntia."],
+["to10","Noin klo 10","isa aiti alina akseli aili","Lähdetään Volvolla mökille."],
+["to11","Aamupäivällä mökillä","maria verna","Kattakaa pöytä, laittakaa herkut esille ja sekoittakaa vihersalaatti."],
+["to12","Ennen lounasta","aiti alina","Lämmittäkää laatikot ja muut lämpimät ruoat."],
+["to13","Ennen lounasta","maria verna","Paistakaa karjalanpiirakat airfryerissa."],
+["to14","Noin klo 13",ALL,"Syödään joululounas."],
+["to15","Lounaan jälkeen","aate","Sytytä rantasaunan kiuas ja tarkista paljun lämpötila."]]}];
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let done=load("joulu-done",{}),hide=load("joulu-hide",false);
+const fromHash=()=>{const h=location.hash.slice(1);return P[h]||h==="kaikki"?h:null};
+let who=fromHash()||load("joulu-who","kaikki");
+if(!P[who])who="kaikki";
+const mine=t=>who==="kaikki"||t[2].split(" ").includes(who);
+const join=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ja "+a.at(-1);
+const names=t=>{
+  const ids=t[2].split(" ");
+  if(ids.length===8)return "Kaikki";
+  if(t[5])return t[5];
+  if(who==="kaikki")return join(ids.map(i=>P[i]));
+  const rest=ids.filter(i=>i!==who).map(i=>P[i]);
+  return rest.length?"Mukana "+join(rest):"";
+};
+const now=new Date(),today=now.getFullYear()===2026&&now.getMonth()===11?D.find(d=>d.d===now.getDate()):null;
+function task(t){
+  const n=names(t);
+  return `<li class="t${done[t[0]]?" done":""}"><label for="${t[0]}"><input type="checkbox" id="${t[0]}"${done[t[0]]?" checked":""}><span><span class="meta"><b>${t[1]}</b>${n?" · "+n:""}</span><span class="what">${t[3]}${t[4]?`</span><ul class="what">${t[4].map(x=>`<li>${x}</li>`).join("")}</ul>`:"</span>"}</span></label></li>`;
+}
+function draw(){
+  $("names").innerHTML=["kaikki",...Object.keys(P)].map(k=>`<button type="button" id="n-${k}" data-k="${k}" aria-pressed="${k===who}">${P[k]||"Kaikki"}</button>`).join("");
+  const m=D.map(d=>d.t.filter(mine)),all=m.flat(),left=a=>a.filter(t=>!done[t[0]]).length;
+  $("days").innerHTML=D.map((d,i)=>`<button type="button" data-d="${d.id}" class="${d===today?"now":""}" aria-label="${d.n} ${left(m[i])} tekemättä">${d.id[0].toUpperCase()+d.id[1]} ${d.d}.<small>${m[i].length?(left(m[i])||"valmis"):"–"}</small></button>`).join("");
+  $("count").textContent=(who==="kaikki"?"Kaikki hommat":P[who])+": "+(all.length-left(all))+"/"+all.length+" tehty";
+  $("hide").textContent=hide?"Näytä tehdyt":"Piilota tehdyt";$("hide").setAttribute("aria-pressed",hide);
+  $("list").innerHTML=D.map((d,i)=>{
+    const s=m[i].filter(t=>!hide||!done[t[0]]);
+    return `<section id="${d.id}"><h2>${d.n}<span>${d===today?"Tänään: ":""}${d.s}</span></h2>${d.note&&m[i].length?`<p class="note">${d.note}</p>`:""}${s.length?`<ol>${s.map(task).join("")}</ol>`:`<p class="empty">${m[i].length?"Kaikki tehty.":"Ei omia hommia."}</p>`}</section>`;
+  }).join("");
+}
+function pick(k){who=k;save("joulu-who",k);draw()}
+$("names").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pick(b.dataset.k);try{history.replaceState(null,"","#"+b.dataset.k)}catch{}$("n-"+who).focus({preventScroll:true})});
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(b)$(b.dataset.d).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+$("hide").addEventListener("click",()=>{hide=!hide;save("joulu-hide",hide);draw()});
+$("list").addEventListener("change",e=>{const id=e.target.id;if(e.target.checked)done[id]=1;else delete done[id];save("joulu-done",done);draw();$(id)?.focus({preventScroll:true})});
+addEventListener("hashchange",()=>{const h=fromHash();if(h&&h!==who)pick(h)});
+draw();
+if(today&&today.d>20&&!location.hash.includes("kaikki"))$(today.id).scrollIntoView();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
